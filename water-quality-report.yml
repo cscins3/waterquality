@@ -1,0 +1,135 @@
+name: "水質異常回報"
+description: "社區住戶用於回報水質有異味或無異味的表單"
+title: "水質異常回報"
+labels:
+  - "水質異常回報"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **請依據實際情況填寫以下欄位，協助社區統計處理水質異常問題。**  
+        選填欄位可留空。
+
+  - type: dropdown
+    id: elevator
+    attributes:
+      label: "電梯 (棟別)"
+      description: "選擇您所屬的電梯"
+      options:
+        - 甲
+        - 乙
+        - 丙
+        - 丁
+    validations:
+      required: true
+
+  - type: dropdown
+    id: floor
+    attributes:
+      label: "樓層 (1-10)"
+      description: "選擇樓層"
+      options:
+        - "1"
+        - "2"
+        - "3"
+        - "4"
+        - "5"
+        - "6"
+        - "7"
+        - "8"
+        - "9"
+        - "10"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: unit
+    attributes:
+      label: "戶別 (A-G)"
+      description: "選擇房號字母"
+      options:
+        - A
+        - B
+        - C
+        - D
+        - E
+        - F
+        - G
+    validations:
+      required: true
+
+  - type: dropdown
+    id: water_quality
+    attributes:
+      label: "水質狀態"
+      description: "無異味或有異味"
+      options:
+        - 無異味
+        - 有異味
+      default: 0
+    validations:
+      required: true
+
+  - type: dropdown
+    id: smell_place
+    attributes:
+      label: "異味出現地點"
+      description: "可複選"
+      multiple: true
+      options:
+        - 浴室
+        - 廚房
+    validations:
+      required: false
+
+  - type: dropdown
+    id: smell_time
+    attributes:
+      label: "異味出現時機"
+      description: "可複選"
+      multiple: true
+      options:
+        - 剛放水
+        - 持續有
+    validations:
+      required: false
+
+  - type: dropdown
+    id: water_temperature
+    attributes:
+      label: "出現異味的水溫"
+      description: "選擇適用的選項"
+      options:
+        - 熱水
+        - 冷水
+        - 皆有
+      default: 2
+    validations:
+      required: false
+
+  - type: textarea
+    id: other
+    attributes:
+      label: "其他補充說明"
+      description: "如有其他相關訊息或觀察，請填寫在此"
+      placeholder: "例如：有異味時段、是否有顏色變化…"
+    validations:
+      required: false
+
+  - type: input
+    id: name
+    attributes:
+      label: "住戶姓名 (選填)"
+      description: "填寫後方可供通知使用"
+      placeholder: "王小明"
+    validations:
+      required: false
+
+  - type: input
+    id: contact
+    attributes:
+      label: "聯絡方式 (選填)"
+      description: "如有需要聯繫，可提供電話或電子郵件"
+      placeholder: "09xxxxxxxx 或 email@example.com"
+    validations:
+      required: false
